@@ -1,0 +1,53 @@
+{
+	"/": [
+		"src/routes/+layout.ts",
+		"src/routes/+layout.ts"
+	],
+	"/chat": [
+		"src/routes/+layout.ts",
+		"src/routes/+layout.ts"
+	],
+	"/chat/dm/[npub]": [
+		"src/routes/+layout.ts"
+	],
+	"/chat/group/[group_id]": [
+		"src/routes/+layout.ts"
+	],
+	"/chat/new_dm": [
+		"src/routes/+layout.ts"
+	],
+	"/chat/[...void]": [
+		"src/routes/+layout.ts"
+	],
+	"/explore": [
+		"src/routes/+layout.ts",
+		"src/routes/+layout.ts"
+	],
+	"/explore/clubs": [
+		"src/routes/+layout.ts"
+	],
+	"/explore/club/[naddr]": [
+		"src/routes/+layout.ts"
+	],
+	"/explore/login": [
+		"src/routes/+layout.ts"
+	],
+	"/explore/match/[id]": [
+		"src/routes/+layout.ts"
+	],
+	"/explore/player/[npub]": [
+		"src/routes/+layout.ts"
+	],
+	"/explore/[...path]/wallet": [
+		"src/routes/+layout.ts"
+	],
+	"/explore/[...path]/wallet/receive_cashu": [
+		"src/routes/+layout.ts"
+	],
+	"/explore/[...path]/wallet/send_cashu": [
+		"src/routes/+layout.ts"
+	],
+	"/explore/[...path]": [
+		"src/routes/+layout.ts"
+	]
+}

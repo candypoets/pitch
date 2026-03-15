@@ -1,0 +1,1 @@
+export { default as component } from "../../../../src/routes/explore/clubs/+page.svelte";

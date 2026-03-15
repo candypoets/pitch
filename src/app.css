@@ -1,0 +1,355 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	--vh: 1vh;
+	--vc: 1vh;
+	--vw: 1vw;
+	--container-top: 2rem;
+	--tw-ring-offset-width: 0px;
+	--tw-ring-offset-color: #fff;
+	--tw-ring-color: #3b82f67f;
+	--tw-ring-offset-shadow: 0 0 #0000;
+	--tw-ring-shadow: 0 0 #0000;
+}
+
+/* If you use DaisyUI's data-theme */
+html[data-theme='nightsky'] {
+	--bg-basic: url('/nightsky.jpg');
+}
+html[data-theme='touchgrass'] {
+	--bg-basic: url('/touchgrass.jpg');
+}
+html[data-theme='matteblack'] {
+	--bg-basic: url('/');
+}
+html[data-theme='snowwhite'] {
+	--bg-basic: url('/');
+}
+html[data-theme='downfox'] {
+	--bg-basic: url('/downfox.jpg');
+}
+html[data-theme='sunset'] {
+	--bg-basic: url('/beach.jpg');
+}
+
+/* Hide scrollbars (WebKit/Blink) */
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+
+/* Hide scrollbars (Firefox, old IE/Edge) */
+.no-scrollbar {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+
+.fine-border {
+	border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.mobile-height {
+	height: calc(var(--vh, 1vh) * 100);
+}
+
+.mobile-height-95 {
+	height: calc(var(--vh, 1vh) * 95);
+}
+
+#top {
+	opacity: 1;
+	animation: all 0.5s;
+}
+
+.bg-basic {
+	background-image: var(--bg-basic);
+	background-size: 100% 100%;
+	background-position: contain;
+	background-repeat: no-repeat;
+	filter: brightness(0.8) contrast(1.2);
+	isolation: isolate;
+}
+
+.backdrop-blur-fix {
+	position: relative;
+}
+
+.backdrop-blur-fix::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	backdrop-filter: blur(12px);
+	z-index: -1;
+	pointer-events: none;
+}
+
+/* For different blur intensities */
+.backdrop-blur-fix-sm::before {
+	backdrop-filter: blur(4px);
+}
+
+.backdrop-blur-fix-xl::before {
+	backdrop-filter: blur(24px);
+}
+
+.backdrop-blur-gpu {
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+}
+
+.toggle-up {
+	opacity: 0 !important;
+	transition: all 0.5s;
+}
+
+.blur-in {
+	opacity: 0.2;
+}
+
+.blur-out {
+	opacity: 0.2;
+}
+
+.toggle-down {
+	height: auto;
+	overflow: hidden;
+	opacity: 1;
+	transition: all 0.5s;
+}
+
+.container-height {
+	height: calc(var(--vc, 1vh) * 100);
+	overflow-x: hidden;
+	overflow-y: scroll;
+	padding-top: calc(var(--container-top) - env(safe-area-inset-top));
+}
+
+.pt-safe {
+	padding-top: env(safe-area-inset-top);
+}
+
+.unsafe-padding-top {
+	padding-top: calc(env(safe-area-inset-top) - 0.5rem);
+}
+
+.pb-safe {
+	padding-bottom: env(safe-area-inset-bottom);
+}
+
+.pl-safe {
+	padding-left: env(safe-area-inset-left);
+}
+
+.pr-safe {
+	padding-right: env(safe-area-inset-right);
+}
+
+.m-safe {
+	margin-top: env(safe-area-inset-top);
+	margin-bottom: env(safe-area-inset-bottom);
+	margin-left: env(safe-area-inset-left);
+	margin-right: env(safe-area-inset-right);
+}
+
+.h-safe-area-inset-top {
+	height: env(safe-area-inset-top);
+}
+
+.h-safe-area-inset-bottom {
+	height: env(safe-area-inset-bottom);
+}
+
+.min-h-safe-area-inset-top {
+	min-height: env(safe-area-inset-top);
+}
+
+.fullscreen-height {
+	height: 100vh;
+	height: calc(var(--vh, 1vh) * 100);
+}
+
+.fullscreen-safe-height {
+	height: calc(var(--vh, 1vh) * 100 - env(safe-area-inset-bottom));
+}
+
+.h-dynamic {
+	height: 100dvh;
+	height: 100vh;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+	display: none;
+}
+
+/* For IE, Edge and Firefox */
+.scrollbar-hide {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+
+@keyframes slideInFromTop {
+	0% {
+		transform: translateY(-100%);
+	}
+	100% {
+		transform: translateY(0);
+	}
+}
+
+:root {
+	--post-offset: 4rem;
+	--depth-offset: 2rem;
+}
+
+.w-feed {
+	width: 100vw;
+}
+
+.min-w-feed {
+	min-width: 100vw;
+}
+
+.w-feed-container {
+	width: 100vw;
+	padding: 0;
+}
+
+.w-post {
+	width: calc(99vw - var(--post-offset));
+}
+
+.w-post-1 {
+	width: calc(99vw - (var(--post-offset) + (1 * var(--depth-offset))));
+}
+
+.w-post-2 {
+	width: calc(99vw - (var(--post-offset) + (2 * var(--depth-offset))));
+}
+
+.w-post-3 {
+	width: calc(99vw - (var(--post-offset) + (3 * var(--depth-offset))));
+}
+
+@media (min-width: 640px) {
+	.w-feed-container {
+		width: 31rem;
+		padding: 0 0.5rem;
+	}
+	.w-feed {
+		width: 30rem;
+	}
+
+	.min-w-feed {
+		min-width: 30rem;
+	}
+
+	.w-post {
+		width: calc(30rem - var(--post-offset));
+	}
+
+	.w-post-1 {
+		width: calc(30rem - (var(--post-offset) + (1 * var(--depth-offset))));
+	}
+
+	.w-post-2 {
+		width: calc(30rem - (var(--post-offset) + (2 * var(--depth-offset))));
+	}
+
+	.w-post-3 {
+		width: calc(30rem - (var(--post-offset) + (3 * var(--depth-offset))));
+	}
+}
+
+@media (min-width: 768px) {
+	.w-feed-container {
+		width: 42rem;
+		padding: 0 1rem;
+	}
+	.w-feed {
+		width: 40rem;
+	}
+
+	.min-w-feed {
+		min-width: 40rem;
+	}
+
+	.w-post {
+		width: calc(40rem - var(--post-offset));
+	}
+
+	.w-post-1 {
+		width: calc(40rem - (var(--post-offset) + (1 * var(--depth-offset))));
+	}
+
+	.w-post-2 {
+		width: calc(40rem - (var(--post-offset) + (2 * var(--depth-offset))));
+	}
+
+	.w-post-3 {
+		width: calc(40rem - (var(--post-offset) + (3 * var(--depth-offset))));
+	}
+}
+
+@media (min-width: 1024px) {
+	.w-feed-container {
+		width: 52rem;
+		padding: 0 1rem;
+	}
+	.w-feed {
+		width: 50rem;
+	}
+
+	.min-w-feed {
+		min-width: 50rem;
+	}
+
+	.w-post {
+		width: calc(50rem - var(--post-offset));
+	}
+
+	.w-post-1 {
+		width: calc(50rem - (var(--post-offset) + (1 * var(--depth-offset))));
+	}
+
+	.w-post-2 {
+		width: calc(50rem - (var(--post-offset) + (2 * var(--depth-offset))));
+	}
+
+	.w-post-3 {
+		width: calc(50rem - (var(--post-offset) + (3 * var(--depth-offset))));
+	}
+}
+
+@media (min-width: 1280px) {
+	.w-feed-container {
+		width: 52rem;
+		padding: 0 1rem;
+	}
+	.w-feed {
+		width: 50rem;
+	}
+
+	.min-w-feed {
+		min-width: 50rem;
+	}
+
+	.w-post {
+		width: calc(50rem - var(--post-offset));
+	}
+
+	.w-post-1 {
+		width: calc(50rem - (var(--post-offset) + (1 * var(--depth-offset))));
+	}
+
+	.w-post-2 {
+		width: calc(50rem - (var(--post-offset) + (2 * var(--depth-offset))));
+	}
+
+	.w-post-3 {
+		width: calc(50rem - (var(--post-offset) + (3 * var(--depth-offset))));
+	}
+}

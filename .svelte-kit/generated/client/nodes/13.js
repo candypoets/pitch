@@ -1,0 +1,1 @@
+export { default as component } from "../../../../src/routes/explore/[...path]/wallet/receive_cashu/+page.svelte";

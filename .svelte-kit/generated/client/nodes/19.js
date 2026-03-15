@@ -1,0 +1,1 @@
+export { default as component } from "../../../../src/routes/explore/player/[npub]/+page.svelte";
